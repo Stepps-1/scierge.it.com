@@ -1808,6 +1808,7 @@
 <link rel="preload" as="image" href="https://iili.io/C25NvRe.jpg">
 <link rel="preload" as="image" href="https://iili.io/C27EXB1.jpg">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600&q=80&auto=format&fit=crop">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -2930,18 +2931,44 @@ function openPhotoLightbox(src, alt) {
   window.handleEbookSubmit = function() {
     var input = document.getElementById('modal-email-input');
     var error = document.getElementById('modal-error');
+    var button = document.getElementById('modal-submit-btn');
     var email = input.value.trim();
     var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!valid) {
+      error.textContent = 'Please enter a valid email address.';
       error.style.display = 'block';
       input.style.borderColor = 'rgba(248,113,113,0.6)';
       return;
     }
     error.style.display = 'none';
-    document.getElementById('modal-step-form').style.display = 'none';
-    document.getElementById('modal-step-success').style.display = 'block';
-    var link = document.getElementById('ebook-final-link');
-    if (pdfUrl) { link.href = pdfUrl; }
+    if (!window.emailjs || typeof window.emailjs.send !== 'function') {
+      error.textContent = 'The download service is unavailable. Please try again later.';
+      error.style.display = 'block';
+      return;
+    }
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    Promise.resolve().then(function() {
+      return window.emailjs.send('service_rn0snsc', 'template_uk8mw25', {
+        visitor_email: email,
+        time: new Date().toLocaleString()
+      }, {
+        publicKey: 'IsjYmc4_BnqrvxSGH'
+      });
+    }).then(function() {
+      var link = document.getElementById('ebook-final-link');
+      if (pdfUrl) { link.href = pdfUrl; }
+      document.getElementById('modal-step-form').style.display = 'none';
+      document.getElementById('modal-step-success').style.display = 'block';
+      link.click();
+    }).catch(function(err) {
+      console.error('EmailJS e-book notification error:', err);
+      error.textContent = 'We could not send your request. Please try again.';
+      error.style.display = 'block';
+      button.disabled = false;
+      button.innerHTML = '<i class="fas fa-download"></i> Get My Free E-Book';
+    });
   };
 })();
 </script>
