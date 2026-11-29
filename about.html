@@ -70,7 +70,7 @@
   .nav-logo {
     display: flex;
     align-items: center;
-    gap: 0;
+    gap: 12px;
     text-decoration: none;
     z-index: 101;
   }
@@ -808,8 +808,9 @@
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="/" class="nav-logo">
-    <img src="scierge_logo.png" alt="SCIERGE" style="height:38px;width:auto;" loading="lazy">
+  <a href="/" class="nav-logo" aria-label="SCIERGE home">
+    <div class="nav-emblem"><svg width="18" height="18" aria-hidden="true"><use href="#diamond"/></svg></div>
+    <span class="nav-wordmark">S<span class="c">C</span>IERGE</span>
   </a>
   <div class="nav-search-wrap" id="navSearchWrap">
     <input type="search" id="navSearchInput" class="nav-search-input" placeholder="Search experiences…" aria-label="Search">
@@ -1051,7 +1052,8 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand-row">
-        <img src="scierge_logo.png" alt="SCIERGE" style="height:30px;width:auto;" loading="lazy">
+        <div class="footer-emblem"><svg width="16" height="16" aria-hidden="true"><use href="#diamond"/></svg></div>
+        <span class="footer-wordmark">S<span class="c">C</span>IERGE</span>
       </div>
       <p class="footer-tagline">Elevating your travel experience with premium service and unmatched comfort.</p>
     </div>
