@@ -1,0 +1,16 @@
+Options -MultiViews
+RewriteEngine On
+
+RewriteRule ^scierge_about_final\x20\(1\)\.html$ /about [R=301,L]
+RewriteRule ^scierge_contact_updated\x20\(4\)\.html$ /contact [R=301,L]
+RewriteRule ^scierge_privacy_policy\x20\(1\)\.html$ /privacy [R=301,L]
+RewriteRule ^scierge_quote_updated\x20\(17\)\.html$ /quote [R=301,L]
+RewriteRule ^scierge_manager\.html$ /manage [R=301,L]
+RewriteRule ^scierge_terms\.html$ /terms [R=301,L]
+
+RewriteRule ^about/?$ scierge_about_final%20(1).html [L]
+RewriteRule ^contact/?$ scierge_contact_updated%20(4).html [L]
+RewriteRule ^privacy/?$ scierge_privacy_policy%20(1).html [L]
+RewriteRule ^quote/?$ scierge_quote_updated%20(17).html [L]
+RewriteRule ^manage/?$ scierge_manager.html [L]
+RewriteRule ^terms/?$ scierge_terms.html [L]
