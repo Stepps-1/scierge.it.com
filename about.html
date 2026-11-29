@@ -801,8 +801,14 @@
 
 <!-- SVG sprite (reuse diamond shape from original) -->
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="diamond" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z"/>
+  <symbol id="diamond" viewBox="0 0 24 24" fill="none">
+    <polygon points="12,2 22,9 12,9" fill="rgba(6,6,10,0.22)"/>
+    <polygon points="12,2 2,9 12,9" fill="rgba(6,6,10,0.06)"/>
+    <polygon points="2,9 12,22 12,9" fill="rgba(0,0,0,0.28)"/>
+    <polygon points="22,9 12,22 12,9" fill="rgba(0,0,0,0.12)"/>
+    <polygon points="12,2 22,9 12,22 2,9" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.1" stroke-linejoin="round"/>
+    <line x1="2" y1="9" x2="22" y2="9" stroke="rgba(255,255,255,0.38)" stroke-width="0.8"/>
+    <line x1="12" y1="2" x2="12" y2="9" stroke="rgba(255,255,255,0.22)" stroke-width="0.7"/>
   </symbol>
 </svg>
 
