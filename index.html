@@ -2915,7 +2915,7 @@ function openPhotoLightbox(src, alt) {
         <i class="fas fa-check" style="color:var(--dark-950);font-size:1.5rem;"></i>
       </div>
       <h3 style="font-size:1.3rem;font-weight:800;color:var(--text-primary);margin-bottom:0.5rem;">You're in!</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.75rem;">Thanks for joining. Your download is starting now.</p>
+      <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.75rem;">Thanks for joining. Click below to download your fleet guide.</p>
       <a id="ebook-final-link" download="Scierge_E_Book.pdf" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--teal-400),var(--teal-600));color:var(--dark-950);border-radius:10px;padding:0.9rem 1.5rem;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;width:100%;box-sizing:border-box;">
         <i class="fas fa-download"></i> Download Now
       </a>
@@ -2961,7 +2961,6 @@ function openPhotoLightbox(src, alt) {
       if (pdfUrl) { link.href = pdfUrl; }
       document.getElementById('modal-step-form').style.display = 'none';
       document.getElementById('modal-step-success').style.display = 'block';
-      link.click();
     }).catch(function(err) {
       console.error('EmailJS e-book notification error:', err);
       error.textContent = 'We could not send your request. Please try again.';
