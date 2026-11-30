@@ -2,8 +2,8 @@ html body #cursor-outer,
 html body #cursor-inner {
   display: none !important;
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
+  top: 0;
+  left: 0;
   pointer-events: none !important;
   border-radius: 50% !important;
   transform: translate(-50%, -50%) !important;
