@@ -1300,6 +1300,17 @@
   }
   .jet-dot.active { background: var(--teal-400); }
 
+  .luxurycars-dots {
+    position: absolute; bottom: 0.6rem; right: 0.7rem;
+    display: flex; gap: 5px; z-index: 4;
+  }
+  .luxurycars-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    transition: background 0.3s;
+  }
+  .luxurycars-dot.active { background: var(--teal-400); }
+
   #chauffeur-card { position: relative; }
   .chauffeur-slide {
     transition: opacity 1.4s ease;
@@ -2016,8 +2027,32 @@
         <span class="chauffeur-dot"></span>
         <span class="chauffeur-dot"></span>
       </div>
-    
+
     </div>
+
+    <div class="exp-card" id="luxcars-card">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img luxurycars-slide" src="luxury-cars-01.jpg" alt="Lamborghini luxury car for hire" style="opacity:1;">
+      <img loading="lazy" decoding="async" class="exp-card-img luxurycars-slide" data-src="luxury-cars-02.jpg" alt="Sports car hire fleet at night" style="opacity:0;position:absolute;inset:0;">
+      <img loading="lazy" decoding="async" class="exp-card-img luxurycars-slide" data-src="luxury-cars-03.jpg" alt="Premium supercar hire collection" style="opacity:0;position:absolute;inset:0;">
+      <img loading="lazy" decoding="async" class="exp-card-img luxurycars-slide" data-src="luxury-cars-04.jpg" alt="Luxury Maserati available for hire" style="opacity:0;position:absolute;inset:0;">
+      <img loading="lazy" decoding="async" class="exp-card-img luxurycars-slide" data-src="luxury-cars-05.jpg" alt="Luxury sports cars for hire" style="opacity:0;position:absolute;inset:0;">
+      <img loading="lazy" decoding="async" class="exp-card-img luxurycars-slide" data-src="luxury-cars-06.jpg" alt="Premium chauffeur and sports car collection" style="opacity:0;position:absolute;inset:0;">
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-body">
+        <span class="exp-icon">🏎️</span>
+        <div class="exp-name">Luxury Cars for Hire</div>
+        <div class="exp-loc">Worldwide</div>
+      </div>
+      <div class="luxurycars-dots">
+        <span class="luxurycars-dot active"></span>
+        <span class="luxurycars-dot"></span>
+        <span class="luxurycars-dot"></span>
+        <span class="luxurycars-dot"></span>
+        <span class="luxurycars-dot"></span>
+        <span class="luxurycars-dot"></span>
+      </div>
+    </div>
+
     </div>
   </div>
 
@@ -2625,6 +2660,7 @@ difference when I felt nothing would and she's changed my life. I can't recommen
     ['events-slide',      'events-dot',       5500],
     ['jet-slide',         'jet-dot',          6000],
     ['chauffeur-slide',   'chauffeur-dot',    6500],
+    ['luxurycars-slide',  'luxurycars-dot',   5500],
     ['detailing-slide',   'detailing-dot',    5000],
     ['security-slide',    'security-dot',     5500],
     ['dining-slide',      'dining-dot',       5200],
@@ -2800,7 +2836,7 @@ difference when I felt nothing would and she's changed my life. I can't recommen
     'dining-card':      { name: 'Private Dining', loc: 'Worldwide', img: 'https://iili.io/Cfv4lHb.jpg', desc: 'Your table, your rules. SCIERGE arranges exclusive private dining experiences — Michelin-starred chefs brought to your villa, rooftop dinners above city skylines, submarine restaurants in the Maldives, or a candlelit table set alone in a museum after hours. Every detail, from wine pairing to floral arrangements, is handled.' },
     'yacht-events-card':{ name: 'Yacht & Cruise Events', loc: 'Mediterranean · Caribbean · Asia', img: 'https://iili.io/C2WvRaI.jpg', desc: 'Host the unforgettable on the open water. From intimate superyacht cocktail evenings to full corporate charters across the Mediterranean, SCIERGE manages vessel selection, crew, entertainment, catering, and every onboard detail. The sea becomes your private venue.' },
     'heli-card':        { name: 'Helicopter Tours', loc: 'Worldwide', img: 'https://iili.io/C3IPt7n.jpg', desc: 'See the world from a perspective few ever experience. Helicopter tours curated by SCIERGE take you over the Grand Canyon at sunrise, above the Manhattan skyline at dusk, across the Swiss Alps, or along the Dubai coastline — with private boarding, champagne, and a pilot who knows exactly when to give you silence.' },
-    'luxcars-card':     { name: 'Luxury Cars', loc: 'Worldwide', img: 'https://iili.io/C3T3dtp.jpg', desc: 'Drive the icons. SCIERGE arranges access to the world\'s most desirable vehicles — Lamborghini, Ferrari, McLaren, Rolls-Royce and beyond — for a day, a week, or an entire road trip. Delivered to your hotel, your villa, or your yacht. Full insurance and concierge support included.' },
+    'luxcars-card':     { name: 'Luxury Cars for Hire', loc: 'Worldwide', img: 'luxury-cars-01.jpg', images: ['luxury-cars-01.jpg', 'luxury-cars-02.jpg', 'luxury-cars-03.jpg', 'luxury-cars-04.jpg', 'luxury-cars-05.jpg', 'luxury-cars-06.jpg'], desc: 'Drive the icons. SCIERGE arranges access to the world\'s most desirable vehicles — Lamborghini, Ferrari, McLaren, Rolls-Royce and beyond — for a day, a week, or an entire road trip. Delivered to your hotel, your villa, or your yacht. Full insurance and concierge support included.' },
     'jetski-card':      { name: 'Jet Ski', loc: 'Dubai · Maldives · Miami', img: 'https://iili.io/C3TTDI1.jpg', desc: 'Cut through turquoise water at full throttle. Our jet ski experiences are set at the world\'s most breathtaking coastal locations — from the calm lagoons of the Maldives to the electric waterfront of Dubai Marina. Private instructors, safety briefings, and premium machines come as standard.' },
     'jetcar-card':      { name: 'Jet Car', loc: 'UAE · USA', img: 'https://iili.io/C3TOTcx.png', desc: 'Feel the force of a jet-powered supercar on a private track. An experience reserved for true adrenaline seekers — SCIERGE arranges exclusive access to jet car experiences in the UAE and USA, complete with safety gear, professional guidance, and post-run hospitality.' },
     'dunebuggy-card':   { name: 'Dune Buggy', loc: 'Dubai · Morocco · Qatar', img: 'https://iili.io/C3TQRHP.jpg', desc: 'Tear across golden desert dunes in a high-performance buggy built for the terrain. Our desert experiences take you deep into landscapes that few explore — guided convoys, sunset drives, and Bedouin camp arrivals arranged entirely by SCIERGE for an unforgettable off-road adventure.' },
@@ -3124,7 +3160,7 @@ if ('IntersectionObserver' in window) {
     { name: 'Private Dining', loc: 'Worldwide', icon: 'fa-utensils', id: 'dining-card' },
     { name: 'Yacht & Cruise Events', loc: 'Mediterranean · Caribbean', icon: 'fa-ship', id: 'yacht-events-card' },
     { name: 'Helicopter Tours', loc: 'Worldwide', icon: 'fa-helicopter', id: 'heli-card' },
-    { name: 'Luxury Cars', loc: 'Worldwide', icon: 'fa-car-side', id: 'luxcars-card' },
+    { name: 'Luxury Cars for Hire', loc: 'Worldwide', icon: 'fa-car-side', id: 'luxcars-card' },
     { name: 'Jet Ski', loc: 'Dubai · Maldives · Miami', icon: 'fa-water', id: 'jetski-card' },
     { name: 'Jet Car', loc: 'UAE · USA', icon: 'fa-bolt', id: 'jetcar-card' },
     { name: 'Dune Buggy', loc: 'Dubai · Morocco · Qatar', icon: 'fa-truck-monster', id: 'dunebuggy-card' },
