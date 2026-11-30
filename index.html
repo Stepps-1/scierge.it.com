@@ -1509,11 +1509,6 @@
     content-visibility: auto;
     contain-intrinsic-size: 0 600px;
   }
-  /* GPU compositing for slideshow images */
-  .wellness-slide, .events-slide, .jet-slide, .chauffeur-slide,
-  .detailing-slide, .security-slide, .dining-slide, .yacht-events-slide,
-  .pkg-slide, .exp-card-img { will-change: opacity; }
-
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
@@ -1911,8 +1906,8 @@
 
 <!-- HERO -->
 <div class="hero">
-  <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata">
-    <source src="final_video.mp4" type="video/mp4">
+  <video class="hero-video-bg" autoplay muted loop playsinline preload="none">
+    <source data-src="final_video.mp4" type="video/mp4">
   </video>
   <div class="hero-video-overlay"></div>
   <div class="hero-grid"></div>
@@ -1931,6 +1926,36 @@
 </div>
 
 
+<script>
+(function() {
+  var video = document.querySelector('.hero-video-bg');
+  var source = video && video.querySelector('source[data-src]');
+  var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!source || prefersReducedMotion || (connection && connection.saveData)) return;
+
+  function onVisibilityChange() {
+    if (!document.hidden) loadVideo();
+  }
+
+  function loadVideo() {
+    if (document.hidden || source.src) return;
+    source.src = source.dataset.src;
+    source.removeAttribute('data-src');
+    video.load();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+  }
+
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadVideo, { timeout: 2500 });
+  } else {
+    window.addEventListener('load', function() {
+      window.setTimeout(loadVideo, 1000);
+    }, { once: true });
+  }
+})();
+</script>
 
 
 <!-- BESPOKE EXPERIENCES -->
@@ -1949,7 +1974,7 @@
     </div>
     <div class="exp-grid">
     <div class="exp-card" id="jet-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img jet-slide" src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600&q=80&auto=format&fit=crop" alt="Private Jet Charter" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img jet-slide" src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600&q=80&auto=format&fit=crop" alt="Private Jet Charter" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img jet-slide" src="https://iili.io/C27ZJXR.jpg" alt="Private Jet Charter" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img jet-slide" src="https://iili.io/C27QnVV.jpg" alt="Private Jet Charter" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img jet-slide" src="https://iili.io/C27PZ9j.jpg" alt="Private Jet Charter" style="opacity:0;position:absolute;inset:0;">
@@ -1968,7 +1993,7 @@
     </div>
    
     <div class="exp-card" id="chauffeur-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img chauffeur-slide" src="https://iili.io/C2aV637.jpg" alt="Chauffeur Services" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img chauffeur-slide" src="https://iili.io/C2aV637.jpg" alt="Chauffeur Services" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img chauffeur-slide" src="https://iili.io/CfGuUrv.jpg" alt="Chauffeur Services" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img chauffeur-slide" src="https://iili.io/CfGAC3x.jpg" alt="Chauffeur Services" style="opacity:0;position:absolute;inset:0;">
 	        <img loading="lazy" decoding="async" class="exp-card-img chauffeur-slide" src="https://iili.io/CfG7icG.jpg" alt="Chauffeur Services" style="opacity:0;position:absolute;inset:0;">
@@ -2005,7 +2030,7 @@
     </div>
     <div class="exp-grid">
     <div class="exp-card" id="apartments-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img apartments-slide" src="https://iili.io/C3OmU42.jpg" alt="Apartments &amp; Villas" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img apartments-slide" src="https://iili.io/C3OmU42.jpg" alt="Apartments &amp; Villas" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img apartments-slide" src="https://iili.io/C3OpnaI.jpg" alt="Apartments &amp; Villas" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img apartments-slide" src="https://iili.io/C3OpgoJ.jpg" alt="Apartments &amp; Villas" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img apartments-slide" src="https://iili.io/C3OyFR9.jpg" alt="Apartments &amp; Villas" style="opacity:0;position:absolute;inset:0;">
@@ -2027,7 +2052,7 @@
       </div>
     </div>
     <div class="exp-card" id="dining-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img dining-slide" src="https://iili.io/C2W0fkB.jpg" alt="Private Dining" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img dining-slide" src="https://iili.io/C2W0fkB.jpg" alt="Private Dining" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img dining-slide" src="https://iili.io/C2WcIZg.jpg" alt="Private Dining" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img dining-slide" src="https://iili.io/C2WYLgV.jpg" alt="Private Dining" style="opacity:0;position:absolute;inset:0;">
       <div class="exp-card-overlay"></div>
@@ -2043,7 +2068,7 @@
       </div>
     </div>
     <div class="exp-card" id="wellness-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img wellness-slide" src="https://iili.io/CmZZwSn.jpg" alt="Wellness & Spa" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img wellness-slide" src="https://iili.io/CmZZwSn.jpg" alt="Wellness & Spa" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img wellness-slide" src="https://iili.io/CmZtYs2.jpg" alt="Wellness & Spa" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img wellness-slide" src="https://iili.io/Cmt224f.jpg" alt="Wellness & Spa" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img wellness-slide" src="https://iili.io/CmtFMep.jpg" alt="Wellness & Spa" style="opacity:0;position:absolute;inset:0;">
@@ -2061,7 +2086,7 @@
       </div>
     </div>
     <div class="exp-card" id="security-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img security-slide" src="https://iili.io/C2WAVGp.jpg" alt="Security" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img security-slide" src="https://iili.io/C2WAVGp.jpg" alt="Security" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img security-slide" src="https://iili.io/C2Wuihv.jpg" alt="Security" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img security-slide" src="https://iili.io/C2Wu8rP.jpg" alt="Security" style="opacity:0;position:absolute;inset:0;">
       <div class="exp-card-overlay"></div>
@@ -2089,7 +2114,7 @@
     </div>
     <div class="exp-grid">
     <div class="exp-card" id="events-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img events-slide" src="https://iili.io/C27EXB1.jpg" alt="Event Passes" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img events-slide" src="https://iili.io/C27EXB1.jpg" alt="Event Passes" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img events-slide" src="https://iili.io/C27EN2a.jpg" alt="Event Passes" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img events-slide" src="https://iili.io/C27088v.jpg" alt="Event Passes" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img events-slide" src="https://iili.io/C270NMF.jpg" alt="Event Passes" style="opacity:0;position:absolute;inset:0;">
@@ -2111,7 +2136,7 @@
       </div>
     </div>
     <div class="exp-card" id="yacht-events-card">
-      <img fetchpriority="high" decoding="sync" class="exp-card-img yacht-events-slide" src="https://iili.io/C2WvRaI.jpg" alt="Yachts & Cruises" style="opacity:1;">
+      <img loading="lazy" decoding="async" fetchpriority="low" class="exp-card-img yacht-events-slide" src="https://iili.io/C2WvRaI.jpg" alt="Yachts & Cruises" style="opacity:1;">
       <img loading="lazy" decoding="async" class="exp-card-img yacht-events-slide" src="https://iili.io/C2WkId7.jpg" alt="Yachts & Cruises" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img yacht-events-slide" src="https://iili.io/C2WeQOg.jpg" alt="Yachts & Cruises" style="opacity:0;position:absolute;inset:0;">
       <img loading="lazy" decoding="async" class="exp-card-img yacht-events-slide" src="https://iili.io/C2WeOJ9.jpg" alt="Yachts & Cruises" style="opacity:0;position:absolute;inset:0;">
@@ -2182,7 +2207,7 @@
 <!-- TESTIMONIAL -->
 <div class="testimonial-section">
 <div class="testimonial-visual">
-  <img fetchpriority="high" decoding="sync" 
+  <img loading="lazy" decoding="async" fetchpriority="low"
     src="https://iili.io/C2uXkOl.jpg" 
     alt="Luxury Concierge Testimonial"
     style="
@@ -2201,7 +2226,7 @@
         <p class="quote-text">SCIERGE arranged our private jet to Dubai, desert dune riding, a superyacht sunset cruise and a Michelin dinner — all within 48 hours of my request. I've never felt so effortlessly looked after.</p>
         <div class="quote-author">
           <div class="author-avatar">
-            <img fetchpriority="high" decoding="sync"
+            <img loading="lazy" decoding="async" fetchpriority="low"
               src="https://i.postimg.cc/7hzZSYbP/pexels-olly-3778603.jpg"
               alt="Jonathan Houghton"
               style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
@@ -2477,11 +2502,22 @@ difference when I felt nothing would and she's changed my life. I can't recommen
 <div id="cursor-inner"></div>
 <script>
   // Unified slideshow initializer
+  const slideshowControllers = [];
+  document.addEventListener('visibilitychange', function() {
+    slideshowControllers.forEach(function(controller) {
+      document.hidden ? controller.stop() : controller.start();
+    });
+  });
+
   function initSlideshow(slideClass, dotClass, interval) {
     const slides = document.querySelectorAll('.' + slideClass);
     const dots   = document.querySelectorAll('.' + dotClass);
     if (!slides.length) return;
+    const card = slides[0].closest('.exp-card, .pkg-card');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
+    let timer = null;
+    let isVisible = false;
     // BUGFIX: previously only the current/next slide's opacity was ever
     // touched, and the CSS rule meant to pause hidden slides' kb-drift/
     // kb-zoom/kb-pan animations never matched (space mismatch between
@@ -2494,7 +2530,7 @@ difference when I felt nothing would and she's changed my life. I can't recommen
     // and toggle play state directly via JS on every transition instead
     // of depending on a brittle inline-style CSS selector.
     slides.forEach((s, i) => {
-      s.style.animationPlayState = i === current ? 'running' : 'paused';
+      s.style.animationPlayState = 'paused';
     });
     function goTo(n) {
       slides[current].style.opacity = '0';
@@ -2502,10 +2538,31 @@ difference when I felt nothing would and she's changed my life. I can't recommen
       if (dots[current]) dots[current].classList.remove('active');
       current = (n + slides.length) % slides.length;
       slides[current].style.opacity = '1';
-      slides[current].style.animationPlayState = 'running';
+      slides[current].style.animationPlayState = isVisible && !document.hidden && !prefersReducedMotion ? 'running' : 'paused';
       if (dots[current]) dots[current].classList.add('active');
     }
-    setInterval(() => goTo(current + 1), interval);
+    function start() {
+      if (!isVisible || document.hidden || prefersReducedMotion) return;
+      slides[current].style.animationPlayState = 'running';
+      if (!timer && slides.length > 1) timer = window.setInterval(() => goTo(current + 1), interval);
+    }
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      slides[current].style.animationPlayState = 'paused';
+    }
+
+    slideshowControllers.push({ start: start, stop: stop });
+    if ('IntersectionObserver' in window && card) {
+      const observer = new IntersectionObserver(function(entries) {
+        isVisible = entries[0].isIntersecting;
+        isVisible ? start() : stop();
+      }, { rootMargin: '100px' });
+      observer.observe(card);
+    } else {
+      isVisible = true;
+      start();
+    }
   }
   [
     ['wellness-slide',    'wellness-dot',     5000],
