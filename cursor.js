@@ -25,10 +25,8 @@
     outerY += outerDy * 0.15;
     innerX += innerDx * 0.25;
     innerY += innerDy * 0.25;
-    outer.style.left = outerX + 'px';
-    outer.style.top = outerY + 'px';
-    inner.style.left = innerX + 'px';
-    inner.style.top = innerY + 'px';
+    setPosition(outer, outerX, outerY);
+    setPosition(inner, innerX, innerY);
 
     if (Math.abs(outerDx) + Math.abs(outerDy) + Math.abs(innerDx) + Math.abs(innerDy) > 0.5) {
       frame = window.requestAnimationFrame(render);
@@ -37,6 +35,27 @@
       outerY = innerY = mouseY;
       frame = 0;
     }
+  }
+
+  function setPosition(element, x, y) {
+    element.style.setProperty('left', x + 'px', 'important');
+    element.style.setProperty('top', y + 'px', 'important');
+  }
+
+  function handleMove(event) {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+
+    if (!active) {
+      outerX = innerX = mouseX;
+      outerY = innerY = mouseY;
+      setPosition(outer, mouseX, mouseY);
+      setPosition(inner, mouseX, mouseY);
+      active = true;
+      document.body.classList.add('cursor-visible');
+    }
+
+    if (!frame) frame = window.requestAnimationFrame(render);
   }
 
   function closestInteractive(target) {
@@ -52,21 +71,8 @@
     frame = 0;
   }
 
-  document.addEventListener('pointermove', function(event) {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-
-    if (!active) {
-      outerX = innerX = mouseX;
-      outerY = innerY = mouseY;
-      outer.style.left = inner.style.left = mouseX + 'px';
-      outer.style.top = inner.style.top = mouseY + 'px';
-      active = true;
-      document.body.classList.add('cursor-visible');
-    }
-
-    if (!frame) frame = window.requestAnimationFrame(render);
-  }, { passive: true });
+  document.addEventListener('pointermove', handleMove, { passive: true });
+  document.addEventListener('mousemove', handleMove, { passive: true });
 
   document.addEventListener('pointerover', function(event) {
     if (closestInteractive(event.target)) document.body.classList.add('cursor-hover');
