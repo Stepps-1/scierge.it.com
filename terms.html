@@ -975,6 +975,8 @@
 }
 
 </style>
+<link rel="stylesheet" href="/cursor.css">
+<script src="/cursor.js" defer></script>
 </head>
 <body>
 
@@ -1427,12 +1429,13 @@
 
   sections.forEach(s => observer.observe(s));
 </script>
-
 <style>
 @media (max-width: 767px) {
   nav, .cookie-inner { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(6,6,10,0.97) !important; }
   #cursor-outer, #cursor-inner { display: none !important; }
 }
 </style>
+<div id="cursor-outer" aria-hidden="true"></div>
+<div id="cursor-inner" aria-hidden="true"></div>
 </body>
 </html>

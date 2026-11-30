@@ -796,6 +796,8 @@
 }
 
 </style>
+<link rel="stylesheet" href="/cursor.css">
+<script src="/cursor.js" defer></script>
 </head>
 <body>
 
@@ -1095,39 +1097,6 @@
       ? 'rgba(6,6,10,0.98)'
       : 'rgba(6,6,10,0.92)';
   }, { passive: true });
-
-  // Custom cursor
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cursorOuter = document.getElementById('cursor-outer');
-    const cursorInner = document.getElementById('cursor-inner');
-    let mouseX = 0, mouseY = 0, outerX = 0, outerY = 0, innerX = 0, innerY = 0;
-    let rafId = null, isActive = false, inactivityTimeout = null;
-
-    function updateCursor() {
-      if (!isActive) return;
-      outerX += (mouseX - outerX) * 0.15;
-      outerY += (mouseY - outerY) * 0.15;
-      cursorOuter.style.left = outerX + 'px';
-      cursorOuter.style.top  = outerY + 'px';
-      innerX += (mouseX - innerX) * 0.25;
-      innerY += (mouseY - innerY) * 0.25;
-      cursorInner.style.left = innerX + 'px';
-      cursorInner.style.top  = innerY + 'px';
-      rafId = requestAnimationFrame(updateCursor);
-    }
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      if (!isActive) { isActive = true; updateCursor(); }
-      clearTimeout(inactivityTimeout);
-      inactivityTimeout = setTimeout(() => { isActive = false; }, 100);
-    }, { passive: true });
-
-    document.querySelectorAll('a, button, .value-card, .team-card, .why-item').forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-    });
-  }
 
   // Animate stats on scroll
   const stats = document.querySelectorAll('.stat-number');

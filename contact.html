@@ -625,6 +625,8 @@
 }
 
 </style>
+<link rel="stylesheet" href="/cursor.css">
+<script src="/cursor.js" defer></script>
 </head>
 <body>
 
@@ -834,31 +836,6 @@
       ? 'rgba(6,6,10,0.98)' : 'rgba(6,6,10,0.92)';
   }, { passive: true });
 
-  // Custom cursor
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const co = document.getElementById('cursor-outer');
-    const ci = document.getElementById('cursor-inner');
-    let mx=0,my=0,ox=0,oy=0,ix=0,iy=0,raf=null,active=false,t=null;
-    function tick() {
-      if (!active) return;
-      ox += (mx-ox)*0.15; oy += (my-oy)*0.15;
-      co.style.left=ox+'px'; co.style.top=oy+'px';
-      ix += (mx-ix)*0.25; iy += (my-iy)*0.25;
-      ci.style.left=ix+'px'; ci.style.top=iy+'px';
-      raf = requestAnimationFrame(tick);
-    }
-    document.addEventListener('mousemove', e => {
-      mx=e.clientX; my=e.clientY;
-      if (!active) { active=true; tick(); }
-      clearTimeout(t); t=setTimeout(()=>{ active=false; cancelAnimationFrame(raf); },100);
-    }, { passive: true });
-    document.querySelectorAll('a,button,input,select,textarea,.channel-card,.faq-item').forEach(el => {
-      el.addEventListener('mouseenter', ()=>document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave', ()=>document.body.classList.remove('cursor-hover'));
-      el.addEventListener('mousedown', ()=>document.body.classList.add('cursor-click'));
-      el.addEventListener('mouseup', ()=>document.body.classList.remove('cursor-click'));
-    });
-  }
 </script>
 <style>
 @media (max-width: 767px) {

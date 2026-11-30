@@ -539,6 +539,8 @@ footer {
   }
 }
 </style>
+<link rel="stylesheet" href="/cursor.css">
+<script src="/cursor.js" defer></script>
 </head>
 
 
@@ -1221,56 +1223,6 @@ renderOverview();
 renderChecklist();
 selectDate(today);
 
-// ── Custom Cursor (desktop only)
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const cursorOuter = document.getElementById('cursor-outer');
-  const cursorInner = document.getElementById('cursor-inner');
-
-  let mouseX = 0, mouseY = 0;
-  let outerX = 0, outerY = 0;
-  let innerX = 0, innerY = 0;
-  let started = false;
-
-  function loop() {
-    outerX += (mouseX - outerX) * 0.15;
-    outerY += (mouseY - outerY) * 0.15;
-    cursorOuter.style.left = outerX + 'px';
-    cursorOuter.style.top  = outerY + 'px';
-
-    innerX += (mouseX - innerX) * 0.35;
-    innerY += (mouseY - innerY) * 0.35;
-    cursorInner.style.left = innerX + 'px';
-    cursorInner.style.top  = innerY + 'px';
-
-    requestAnimationFrame(loop);
-  }
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (!started) {
-      // Snap to position on first move so cursor doesn't slide in from top-left
-      outerX = mouseX; outerY = mouseY;
-      innerX = mouseX; innerY = mouseY;
-      cursorOuter.style.opacity = '1';
-      cursorInner.style.opacity = '1';
-      started = true;
-      loop();
-    }
-  }, { passive: true });
-
-  // Hover & click states — use event delegation to cover dynamic elements
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('a, button, input, select, textarea, .cal-day, .tl-row, .add-btn, .cal-nav-btn, .note-chip, .note-chip-del'))
-      document.body.classList.add('cursor-hover');
-  });
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest('a, button, input, select, textarea, .cal-day, .tl-row, .add-btn, .cal-nav-btn, .note-chip, .note-chip-del'))
-      document.body.classList.remove('cursor-hover');
-  });
-  document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
-  document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
-}
 </script>
 
 </body>

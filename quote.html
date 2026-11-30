@@ -1203,6 +1203,8 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 </style>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="stylesheet" href="/cursor.css">
+<script src="/cursor.js" defer></script>
 </head>
 <body>
 
@@ -1944,34 +1946,6 @@ window.addEventListener('scroll', () => {
     ? 'rgba(6,6,10,0.98)' : 'rgba(6,6,10,0.92)';
 }, { passive: true });
 
-// ─── Custom cursor ───
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const co = document.getElementById('cursor-outer');
-  const ci = document.getElementById('cursor-inner');
-  let mx=0,my=0,ox=0,oy=0,ix=0,iy=0,active=false,raf=null,t=null;
-
-  function tick() {
-    if (!active) return;
-    ox += (mx-ox)*0.15; oy += (my-oy)*0.15;
-    co.style.left = ox+'px'; co.style.top = oy+'px';
-    ix += (mx-ix)*0.25; iy += (my-iy)*0.25;
-    ci.style.left = ix+'px'; ci.style.top = iy+'px';
-    raf = requestAnimationFrame(tick);
-  }
-
-  document.addEventListener('mousemove', e => {
-    mx=e.clientX; my=e.clientY;
-    if (!active) { active=true; tick(); }
-    clearTimeout(t);
-    t = setTimeout(()=>{ active=false; if(raf) cancelAnimationFrame(raf); }, 120);
-  }, { passive: true });
-
-  document.querySelectorAll('a,button,input,select,textarea,.pkg-select-card,.stepper-btn').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-  });
-
-}
 </script>
 <style>
 @media (max-width: 767px) {
