@@ -78,13 +78,14 @@ nav {
 
 /* CTA button */
 .nav-cta {
-  display: none;
+  display: block;
   background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
   color: var(--dark-950); border: none; padding: 0.55rem 1.25rem;
   border-radius: 99px; font-family: inherit; font-size: 0.78rem; font-weight: 700;
   cursor: pointer; box-shadow: 0 4px 20px rgba(45,212,191,0.3);
   transition: box-shadow 0.2s, transform 0.15s; white-space: nowrap;
 }
+.nav-cta, .nav-cta:hover, .nav-cta:focus, .nav-cta:visited { text-decoration: none; }
 .nav-cta:hover { box-shadow: 0 8px 28px rgba(45,212,191,0.45); transform: translateY(-1px); }
 
 /* Hamburger */
@@ -575,7 +576,7 @@ footer {
     <li><a href="#" class="active"></a></li>
     <li><a href="#"></a></li>
   </ul>
-  <a href="/quote" ><button class="nav-cta" aria-label="Book Now">Book Now</button></a href>
+  <a href="/quote" class="nav-cta" aria-label="Book Now">Book Now</a>
   <button class="mobile-menu-btn" id="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -871,24 +872,41 @@ function renderTimeline(key) {
   const tl   = document.getElementById('timeline');
   const evts = events[key] || [];
   if (evts.length === 0) {
-    tl.innerHTML = '<div style="text-align:center;padding:1.5rem 0;color:var(--text-muted);font-size:0.78rem;"><i class="fas fa-plus-circle" style="font-size:1.2rem;display:block;margin-bottom:0.4rem;opacity:0.25;"></i>No events yet — add one above</div>';
+    tl.replaceChildren();
+    const empty = document.createElement('div');
+    empty.style.cssText = 'text-align:center;padding:1.5rem 0;color:var(--text-muted);font-size:0.78rem;';
+    empty.textContent = 'No events yet — add one above';
+    tl.appendChild(empty);
     return;
   }
-  tl.innerHTML = '';
+  tl.replaceChildren();
   evts.forEach((ev, i) => {
     const row = document.createElement('div');
     row.className = 'tl-row';
     const isLast = i === evts.length - 1;
-    row.innerHTML = `
-      <div class="tl-time">${ev.time}</div>
-      <div class="tl-spine">
-        <div class="tl-dot ${ev.type}"></div>
-        ${!isLast ? '<div class="tl-line"></div>' : ''}
-      </div>
-      <div class="tl-item ${ev.type === 'teal' ? 'active' : ''}">
-        <div class="tl-item-title">${ev.title}</div>
-        <div class="tl-item-sub">${ev.sub}</div>
-      </div>`;
+    const time = document.createElement('div');
+    time.className = 'tl-time';
+    time.textContent = ev.time;
+    const spine = document.createElement('div');
+    spine.className = 'tl-spine';
+    const dot = document.createElement('div');
+    dot.className = 'tl-dot ' + ev.type;
+    spine.appendChild(dot);
+    if (!isLast) {
+      const line = document.createElement('div');
+      line.className = 'tl-line';
+      spine.appendChild(line);
+    }
+    const item = document.createElement('div');
+    item.className = 'tl-item' + (ev.type === 'teal' ? ' active' : '');
+    const title = document.createElement('div');
+    title.className = 'tl-item-title';
+    title.textContent = ev.title;
+    const sub = document.createElement('div');
+    sub.className = 'tl-item-sub';
+    sub.textContent = ev.sub;
+    item.append(title, sub);
+    row.append(time, spine, item);
     tl.appendChild(row);
   });
 }
@@ -934,16 +952,26 @@ function renderOverview() {
     const label = d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
     const block = document.createElement('div');
     block.style.cssText = 'display:flex;gap:10px;align-items:flex-start;cursor:pointer;';
-    block.innerHTML = `
-      <div style="min-width:52px;text-align:right;font-size:0.65rem;color:var(--text-muted);font-weight:600;padding-top:3px;">${label}</div>
-      <div style="display:flex;flex-direction:column;gap:4px;flex:1;">
-        ${evts.map(ev=>`
-          <div style="display:flex;align-items:center;gap:6px;padding:5px 10px;background:var(--dark-700);border-radius:8px;border:1px solid var(--border-soft);">
-            <div style="width:6px;height:6px;border-radius:50%;background:${colorOf(ev.type)};flex-shrink:0;"></div>
-            <span style="font-size:0.73rem;font-weight:600;">${ev.title}</span>
-            <span style="font-size:0.65rem;color:var(--text-muted);margin-left:auto;">${ev.time}</span>
-          </div>`).join('')}
-      </div>`;
+    const dateLabel = document.createElement('div');
+    dateLabel.style.cssText = 'min-width:52px;text-align:right;font-size:0.65rem;color:var(--text-muted);font-weight:600;padding-top:3px;';
+    dateLabel.textContent = label;
+    const dayItems = document.createElement('div');
+    dayItems.style.cssText = 'display:flex;flex-direction:column;gap:4px;flex:1;';
+    evts.forEach(ev => {
+      const item = document.createElement('div');
+      item.style.cssText = 'display:flex;align-items:center;gap:6px;padding:5px 10px;background:var(--dark-700);border-radius:8px;border:1px solid var(--border-soft);';
+      const dot = document.createElement('div');
+      dot.style.cssText = 'width:6px;height:6px;border-radius:50%;flex-shrink:0;background:' + colorOf(ev.type);
+      const title = document.createElement('span');
+      title.style.cssText = 'font-size:0.73rem;font-weight:600;';
+      title.textContent = ev.title;
+      const time = document.createElement('span');
+      time.style.cssText = 'font-size:0.65rem;color:var(--text-muted);margin-left:auto;';
+      time.textContent = ev.time;
+      item.append(dot, title, time);
+      dayItems.appendChild(item);
+    });
+    block.append(dateLabel, dayItems);
     block.addEventListener('click', () => {
       selectedDate = d;
       currentDate  = new Date(d.getFullYear(), d.getMonth(), 1);
@@ -1029,12 +1057,21 @@ function renderSavedNotes() {
   savedNotes.forEach(n => {
     const chip = document.createElement('div');
     chip.className = 'note-chip';
-    chip.innerHTML = `
-      <div class="note-chip-body">
-        <div class="note-chip-text">${n.text.replace(/</g,'&lt;')}</div>
-        <div class="note-chip-meta"><i class="fas fa-clock" style="margin-right:4px;opacity:0.5;"></i>${n.time}</div>
-      </div>
-      <button class="note-chip-del" title="Delete note" onclick="deleteNote(${n.id})"><i class="fas fa-times"></i></button>`;
+    const body = document.createElement('div');
+    body.className = 'note-chip-body';
+    const text = document.createElement('div');
+    text.className = 'note-chip-text';
+    text.textContent = n.text;
+    const meta = document.createElement('div');
+    meta.className = 'note-chip-meta';
+    meta.textContent = n.time;
+    const del = document.createElement('button');
+    del.className = 'note-chip-del';
+    del.title = 'Delete note';
+    del.addEventListener('click', () => deleteNote(n.id));
+    del.textContent = '×';
+    body.append(text, meta);
+    chip.append(body, del);
     list.appendChild(chip);
   });
 }
@@ -1158,15 +1195,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalRow  = document.getElementById('calc-total-row');
     const totalVal  = document.getElementById('calc-total-val');
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
     if (calcLines.length === 0) { totalRow.style.display = 'none'; return; }
     calcLines.forEach((line, i) => {
       const row = document.createElement('div');
       row.style.cssText = 'display:flex;align-items:center;gap:6px;';
-      row.innerHTML = `
-        <input value="${line.label}" style="flex:1;background:var(--dark-700);border:1px solid var(--border-soft);border-radius:7px;padding:5px 8px;color:var(--text-primary);font-family:inherit;font-size:0.72rem;outline:none;" oninput="calcLineLabel(${i},this.value)">
-        <span style="font-size:0.75rem;font-weight:700;color:var(--text-primary);white-space:nowrap;min-width:60px;text-align:right;">${line.sym}${line.amount.toLocaleString()}</span>
-        <button onclick="calcRemoveLine(${i})" style="background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:0.7rem;padding:2px 5px;border-radius:5px;transition:color 0.15s;" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color='var(--text-muted)'"><i class="fas fa-times"></i></button>`;
+      const input = document.createElement('input');
+      input.value = line.label;
+      input.style.cssText = 'flex:1;background:var(--dark-700);border:1px solid var(--border-soft);border-radius:7px;padding:5px 8px;color:var(--text-primary);font-family:inherit;font-size:0.72rem;outline:none;';
+      input.addEventListener('input', () => calcLineLabel(i, input.value));
+      const amount = document.createElement('span');
+      amount.style.cssText = 'font-size:0.75rem;font-weight:700;color:var(--text-primary);white-space:nowrap;min-width:60px;text-align:right;';
+      amount.textContent = line.sym + line.amount.toLocaleString();
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.style.cssText = 'background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:0.9rem;padding:2px 5px;border-radius:5px;';
+      remove.textContent = '×';
+      remove.addEventListener('click', () => calcRemoveLine(i));
+      row.append(input, amount, remove);
       container.appendChild(row);
     });
     const total = calcLines.reduce((s,l) => s + l.amount, 0);

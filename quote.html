@@ -1840,7 +1840,7 @@ function addLeg() {
     </div>
     <div class="flight-airport-box" style="max-width:140px;">
       <label class="flight-airport-label">Date</label>
-      <input class="flight-airport-input" type="date">
+      <input class="flight-airport-input" type="date" min="${todayForInputs}">
     </div>
     <button type="button" class="mc-leg-remove" onclick="removeLeg('leg_${legCount}')"><i class="fas fa-times"></i></button>
   `;
@@ -1854,6 +1854,13 @@ function removeLeg(id) {
 
 // Init flight panel defaults
 document.getElementById('returnDateBox').style.display = 'none';
+const todayForInputs = (() => {
+  const today = new Date();
+  return today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+})();
+document.getElementById('flightDepart').min = todayForInputs;
+document.getElementById('flightReturn').min = todayForInputs;
+document.getElementById('preferredDate').min = todayForInputs;
 
 // ─── Submit ───
 function submitForm() {
@@ -1868,6 +1875,35 @@ function submitForm() {
       el.style.borderColor = '';
     }
   });
+
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  if (!email.value.trim() && !phone.value.trim()) {
+    email.style.borderColor = 'rgba(239,68,68,0.5)';
+    phone.style.borderColor = 'rgba(239,68,68,0.5)';
+    valid = false;
+  } else {
+    email.style.borderColor = '';
+    phone.style.borderColor = '';
+  }
+  if (email.value.trim() && !email.checkValidity()) {
+    email.style.borderColor = 'rgba(239,68,68,0.5)';
+    valid = false;
+  }
+  const selectedService = document.getElementById('pkgDropdown').dataset.selected || '';
+  if (!selectedService) {
+    document.getElementById('pkgTrigger').style.borderColor = 'rgba(239,68,68,0.5)';
+    valid = false;
+  } else {
+    document.getElementById('pkgTrigger').style.borderColor = '';
+  }
+  const preferredDate = document.getElementById('preferredDate');
+  if (preferredDate.value && preferredDate.value < todayForInputs) {
+    preferredDate.style.borderColor = 'rgba(239,68,68,0.5)';
+    valid = false;
+  } else {
+    preferredDate.style.borderColor = '';
+  }
   if (!valid) {
     const firstErr = document.querySelector('.form-input[style*="red"], .form-input[style*="239"]');
     if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1882,6 +1918,21 @@ function submitForm() {
     const to     = document.getElementById('flightTo').value;
     const depart = document.getElementById('flightDepart').value;
     const ret    = document.getElementById('flightReturn').value;
+    let flightValid = from.trim() && to.trim() && depart && depart >= todayForInputs;
+    if (tripType === 'return') flightValid = flightValid && ret && ret >= depart;
+    if (tripType === 'multi') {
+      document.querySelectorAll('#mcLegsList .mc-leg').forEach(leg => {
+        const inputs = leg.querySelectorAll('input');
+        if (!inputs[0].value.trim() || !inputs[1].value.trim() || !inputs[2].value) flightValid = false;
+      });
+    }
+    if (!flightValid) {
+      [document.getElementById('flightFrom'), document.getElementById('flightTo'), document.getElementById('flightDepart'), document.getElementById('flightReturn')].forEach(el => {
+        if (!el.value) el.style.borderColor = 'rgba(239,68,68,0.5)';
+      });
+      document.getElementById('flightPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     const pax    = document.getElementById('paxCount').textContent;
     const cls    = document.querySelector('.fclass-btn.active')?.textContent?.trim() || '';
     const extras = [];
@@ -1900,17 +1951,29 @@ function submitForm() {
       cls ? 'Class: ' + cls : '',
       extras.length ? 'Extras: ' + extras.join(', ') : ''
     ].filter(Boolean).join('\n');
+    if (tripType === 'multi') {
+      const legs = [];
+      document.querySelectorAll('#mcLegsList .mc-leg').forEach((leg, index) => {
+        const inputs = leg.querySelectorAll('input');
+        legs.push('Leg ' + (index + 2) + ': ' + inputs[0].value.trim() + ' to ' + inputs[1].value.trim() + ' on ' + inputs[2].value);
+      });
+      if (legs.length) flightDetails += '\n' + legs.join('\n');
+    }
   }
 
   // ─── Build template params ───
-  const selectedService = document.getElementById('pkgDropdown').dataset.selected || '';
   const templateParams = {
     from_name       : document.getElementById('firstName').value.trim() + ' ' + document.getElementById('lastName').value.trim(),
     from_email      : document.getElementById('email').value.trim() || '—',
     phone           : document.getElementById('phone').value.trim() || '—',
     service         : selectedService || '—',
     flight_details  : flightDetails || '—',
-    preferred_date  : document.getElementById('preferredDate').value ? new Date(document.getElementById('preferredDate').value).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '—',
+    preferred_date  : (() => {
+      const value = document.getElementById('preferredDate').value;
+      if (!value) return '—';
+      const parts = value.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    })(),
     preferred_time  : document.getElementById('preferredTime').value || '—',
     requests        : document.getElementById('requests').value.trim() || '—',
     source          : document.getElementById('source').value || '—',

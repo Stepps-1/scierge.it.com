@@ -3212,7 +3212,11 @@ if ('IntersectionObserver' in window) {
       return item.name.toLowerCase().includes(q) || item.loc.toLowerCase().includes(q);
     });
     if (!matches.length) {
-      results.innerHTML = '<div class="nav-search-no-results">No results for "' + input.value + '"</div>';
+      results.replaceChildren();
+      var noResults = document.createElement('div');
+      noResults.className = 'nav-search-no-results';
+      noResults.textContent = 'No results for "' + input.value + '"';
+      results.appendChild(noResults);
     } else {
       results.innerHTML = matches.slice(0, 6).map(function(item) {
         return '<div class="nav-search-result-item" onclick="(function(){var c=document.getElementById(\'' + item.id + '\');if(c){c.scrollIntoView({behavior:\'smooth\',block:\'center\'});c.click();}document.getElementById(\'nav-search-results\').style.display=\'none\';document.getElementById(\'navSearchWrap\').classList.remove(\'open\');document.getElementById(\'navSearchInput\').value=\'\';document.getElementById(\'navSearchClear\').classList.remove(\'visible\');})()">'
