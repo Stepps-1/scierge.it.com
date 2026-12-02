@@ -374,7 +374,7 @@
     background: var(--dark-700);
     border: 1px solid rgba(45,212,191,0.25);
     border-radius: 8px;
-    padding: 0.45rem 2rem 0.45rem 0.75rem;
+    padding: 0.45rem 0.75rem;
     color: var(--text-primary);
     font-family: inherit;
     font-size: 0.82rem;
@@ -382,18 +382,11 @@
     width: 100%;
     transition: border-color 0.2s;
     -webkit-appearance: none;
+    appearance: none;
   }
   .nav-search-input:focus { border-color: rgba(45,212,191,0.55); }
   .nav-search-input::placeholder { color: var(--text-muted); }
-
-  .nav-search-clear {
-    position: absolute; right: 8px;
-    background: none; border: none;
-    color: var(--text-muted); cursor: pointer;
-    font-size: 0.7rem; padding: 2px;
-    display: none;
-  }
-  .nav-search-clear.visible { display: block; }
+  .nav-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
   .nav-search-results {
     position: fixed;
@@ -410,7 +403,15 @@
   .nav-search-result-item {
     display: flex; align-items: center; gap: 10px;
     padding: 0.75rem 1rem;
+    width: 100%;
     border-bottom: 1px solid var(--border-soft);
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
     transition: background 0.15s;
     text-decoration: none;
@@ -1858,7 +1859,6 @@
 
   <div class="nav-search-wrap" id="navSearchWrap">
     <input type="search" id="navSearchInput" class="nav-search-input" placeholder="Search experiences…" aria-label="Search">
-    <button class="nav-search-clear" id="navSearchClear" aria-label="Clear search">✕</button>
   </div>
 
   <div class="nav-right">
@@ -3186,37 +3186,25 @@ if ('IntersectionObserver' in window) {
 
 // ── NAV SEARCH ──
 (function() {
-  var searchData = [
-    { name: 'Wellness & Spa', loc: 'Europe', icon: 'fa-spa', id: 'wellness-card' },
-    { name: 'VIP Tickets', loc: 'Worldwide', icon: 'fa-ticket-alt', id: 'events-card' },
-    { name: 'Private Jet Charter', loc: 'Worldwide', icon: 'fa-plane', id: 'jet-card' },
-    { name: 'Chauffeur Services', loc: 'Worldwide', icon: 'fa-car', id: 'chauffeur-card' },
-    { name: 'Car Detailing', loc: 'London', icon: 'fa-star', id: 'detailing-card' },
-    { name: 'Personal Security', loc: 'Worldwide', icon: 'fa-shield-alt', id: 'security-card' },
-    { name: 'Private Dining', loc: 'Worldwide', icon: 'fa-utensils', id: 'dining-card' },
-    { name: 'Yacht & Cruise Events', loc: 'Mediterranean · Caribbean', icon: 'fa-ship', id: 'yacht-events-card' },
-    { name: 'Helicopter Tours', loc: 'Worldwide', icon: 'fa-helicopter', id: 'heli-card' },
-    { name: 'Luxury Cars for Hire', loc: 'Worldwide', icon: 'fa-car-side', id: 'luxcars-card' },
-    { name: 'Jet Ski', loc: 'Dubai · Maldives · Miami', icon: 'fa-water', id: 'jetski-card' },
-    { name: 'Jet Car', loc: 'UAE · USA', icon: 'fa-bolt', id: 'jetcar-card' },
-    { name: 'Dune Buggy', loc: 'Dubai · Morocco · Qatar', icon: 'fa-truck-monster', id: 'dunebuggy-card' },
-    { name: 'Quad Bikes', loc: 'Worldwide', icon: 'fa-motorcycle', id: 'quadbikes-card' },
-    { name: 'Flyboard', loc: 'Dubai · Ibiza · Miami', icon: 'fa-tint', id: 'flyboard-card' },
-    { name: 'E-foil', loc: 'Maldives · Bali · Hawaii', icon: 'fa-wind', id: 'efoil-card' },
-    { name: 'Jetpack', loc: 'Dubai · Miami · Monaco', icon: 'fa-rocket', id: 'jetpack-card' },
-    { name: 'Swim with Dolphins', loc: 'Maldives · Mexico', icon: 'fa-fish', id: 'dolphins-card' },
-    { name: 'Donut Ride', loc: 'Dubai · Miami · Ibiza', icon: 'fa-life-ring', id: 'donutride-card' },
-    { name: 'Waterski', loc: 'Dubai · Monaco · Maldives', icon: 'fa-skiing-nordic', id: 'waterski-card' },
-    { name: 'Camel Ride', loc: 'Dubai · Morocco · Jordan', icon: 'fa-paw', id: 'camelride-card' },
-    { name: 'Falconry', loc: 'UAE · Scotland · Kazakhstan', icon: 'fa-dove', id: 'falconry-card' },
-    { name: 'Skypool Experience', loc: 'Dubai · Singapore · Bangkok', icon: 'fa-swimming-pool', id: 'skypool-card' },
-    { name: 'Apartments & Villas', loc: 'Worldwide', icon: 'fa-home', id: 'apartments-card' },
-  ];
+  var searchData = Array.prototype.map.call(
+    document.querySelectorAll('#bespoke .exp-card'),
+    function(card) {
+      var name = card.querySelector('.exp-name');
+      var location = card.querySelector('.exp-loc');
+      var icon = card.querySelector('.exp-icon');
+      if (!card.id || !name || !location || !icon) return null;
+      return {
+        id: card.id,
+        name: name.textContent.trim(),
+        loc: location.textContent.trim(),
+        icon: icon.textContent.trim()
+      };
+    }
+  ).filter(Boolean);
 
   var btn = document.getElementById('navSearchBtn');
   var wrap = document.getElementById('navSearchWrap');
   var input = document.getElementById('navSearchInput');
-  var clear = document.getElementById('navSearchClear');
   var results = document.getElementById('nav-search-results');
 
   function openSearch() {
@@ -3226,42 +3214,62 @@ if ('IntersectionObserver' in window) {
   function closeSearch() {
     wrap.classList.remove('open');
     input.value = '';
-    clear.classList.remove('visible');
     results.style.display = 'none';
+    results.replaceChildren();
   }
 
   btn.addEventListener('click', function() {
     wrap.classList.contains('open') ? closeSearch() : openSearch();
   });
 
-  clear.addEventListener('click', function() {
-    input.value = '';
-    clear.classList.remove('visible');
-    results.style.display = 'none';
-    input.focus();
-  });
-
   input.addEventListener('input', function() {
     var q = input.value.trim().toLowerCase();
-    clear.classList.toggle('visible', q.length > 0);
-    if (!q) { results.style.display = 'none'; return; }
+    if (!q) {
+      results.style.display = 'none';
+      results.replaceChildren();
+      return;
+    }
     var matches = searchData.filter(function(item) {
       return item.name.toLowerCase().includes(q) || item.loc.toLowerCase().includes(q);
     });
+    results.replaceChildren();
     if (!matches.length) {
-      results.replaceChildren();
       var noResults = document.createElement('div');
       noResults.className = 'nav-search-no-results';
       noResults.textContent = 'No results for "' + input.value + '"';
       results.appendChild(noResults);
     } else {
-      results.innerHTML = matches.slice(0, 6).map(function(item) {
-        return '<div class="nav-search-result-item" onclick="(function(){var c=document.getElementById(\'' + item.id + '\');if(c){c.scrollIntoView({behavior:\'smooth\',block:\'center\'});c.click();}document.getElementById(\'nav-search-results\').style.display=\'none\';document.getElementById(\'navSearchWrap\').classList.remove(\'open\');document.getElementById(\'navSearchInput\').value=\'\';document.getElementById(\'navSearchClear\').classList.remove(\'visible\');})()">'
-          + '<span class="nav-search-result-icon"><i class="fas ' + item.icon + '"></i></span>'
-          + '<div><div class="nav-search-result-name">' + item.name + '</div>'
-          + '<div class="nav-search-result-loc">' + item.loc + '</div></div>'
-          + '</div>';
-      }).join('');
+      matches.slice(0, 6).forEach(function(item) {
+        var result = document.createElement('button');
+        result.type = 'button';
+        result.className = 'nav-search-result-item';
+
+        var icon = document.createElement('span');
+        icon.className = 'nav-search-result-icon';
+        icon.textContent = item.icon;
+        result.appendChild(icon);
+
+        var details = document.createElement('div');
+        var name = document.createElement('div');
+        name.className = 'nav-search-result-name';
+        name.textContent = item.name;
+        details.appendChild(name);
+        var location = document.createElement('div');
+        location.className = 'nav-search-result-loc';
+        location.textContent = item.loc;
+        details.appendChild(location);
+        result.appendChild(details);
+
+        result.addEventListener('click', function() {
+          var card = document.getElementById(item.id);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.click();
+          }
+          closeSearch();
+        });
+        results.appendChild(result);
+      });
     }
     results.style.display = 'block';
   });
