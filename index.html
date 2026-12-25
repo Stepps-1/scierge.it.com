@@ -2480,10 +2480,10 @@ difference when I felt nothing would and she's changed my life. I can't recommen
       <p class="footer-tagline">Elevating every journey and lifestyle with premium concierge services and unmatched attention to detail.</p>
     </div>
     <div>
-      <h4 class="footer-col-title">SCIERGE Free E-Book</h4>
+      <h4 class="footer-col-title">SCIERGE Free Brochure</h4>
       <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">Browse our full fleet of 29 private jets — specs, cabin dimensions and amenities.</p>
       <button onclick="document.getElementById('ebook-modal').style.display='flex'" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--teal-400),var(--teal-600));color:var(--dark-950);padding:0.7rem 1.2rem;border-radius:99px;font-size:0.75rem;font-weight:700;border:none;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;box-shadow:0 4px 18px rgba(45,212,191,0.3);transition:box-shadow 0.2s,transform 0.15s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(45,212,191,0.5)';this.style.transform='translateY(-1px)'" onmouseout="this.style.boxShadow='0 4px 18px rgba(45,212,191,0.3)';this.style.transform='translateY(0)'">
-        <i class="fas fa-download"></i> Download E-Book
+        <i class="fas fa-download"></i> Download Brochure
       </button>
     </div>
     <div>
@@ -3115,14 +3115,14 @@ function openPhotoLightbox(src, alt) {
       </div>
 
       <p style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal-400);font-weight:700;margin-bottom:0.5rem;">Exclusive Fleet Guide</p>
-      <h3 style="font-size:1.4rem;font-weight:800;color:var(--text-primary);margin-bottom:0.5rem;letter-spacing:-0.3px;">Download the Free E-Book</h3>
+      <h3 style="font-size:1.4rem;font-weight:800;color:var(--text-primary);margin-bottom:0.5rem;letter-spacing:-0.3px;">Download the Free Brochure</h3>
       <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.75rem;">Enter your email to get instant access to our 29-jet fleet guide — plus exclusive deals and first access to new routes.</p>
 
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
         <input id="modal-email-input" type="email" placeholder="Your email address" style="background:var(--dark-700);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.85rem 1rem;color:var(--text-primary);font-family:inherit;font-size:0.88rem;outline:none;transition:border-color 0.2s;width:100%;box-sizing:border-box;" onfocus="this.style.borderColor='rgba(45,212,191,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'" onkeydown="if(event.key==='Enter')document.getElementById('modal-submit-btn').click()">
         <p id="modal-error" style="display:none;color:#f87171;font-size:0.75rem;margin-top:-0.25rem;">Please enter a valid email address.</p>
         <button id="modal-submit-btn" onclick="handleEbookSubmit()" style="display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--teal-400),var(--teal-600));color:var(--dark-950);border:none;border-radius:10px;padding:0.9rem;font-family:inherit;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;width:100%;transition:filter 0.2s;">
-          <i class="fas fa-download"></i> Get My Free E-Book
+          <i class="fas fa-download"></i> Get My Free Brochure
         </button>
       </div>
 
@@ -3136,7 +3136,7 @@ function openPhotoLightbox(src, alt) {
       </div>
       <h3 style="font-size:1.3rem;font-weight:800;color:var(--text-primary);margin-bottom:0.5rem;">You're in!</h3>
       <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.75rem;">Thanks for joining. Click below to download your fleet guide.</p>
-      <a id="ebook-final-link" download="Scierge_E_Book.pdf" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--teal-400),var(--teal-600));color:var(--dark-950);border-radius:10px;padding:0.9rem 1.5rem;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;width:100%;box-sizing:border-box;">
+      <a id="ebook-final-link" download="Scierge_Brochure.pdf" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--teal-400),var(--teal-600));color:var(--dark-950);border-radius:10px;padding:0.9rem 1.5rem;font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;width:100%;box-sizing:border-box;">
         <i class="fas fa-download"></i> Download Now
       </a>
     </div>
@@ -3146,7 +3146,7 @@ function openPhotoLightbox(src, alt) {
 
 <script>
 (function() {
-  var pdfUrl = 'Scierge_E_Book.pdf';
+  var pdfUrl = 'Scierge_Brochure.pdf';
 
   window.handleEbookSubmit = function() {
     var input = document.getElementById('modal-email-input');
@@ -3182,11 +3182,11 @@ function openPhotoLightbox(src, alt) {
       document.getElementById('modal-step-form').style.display = 'none';
       document.getElementById('modal-step-success').style.display = 'block';
     }).catch(function(err) {
-      console.error('EmailJS e-book notification error:', err);
+      console.error('EmailJS brochure notification error:', err);
       error.textContent = 'We could not send your request. Please try again.';
       error.style.display = 'block';
       button.disabled = false;
-      button.innerHTML = '<i class="fas fa-download"></i> Get My Free E-Book';
+      button.innerHTML = '<i class="fas fa-download"></i> Get My Free Brochure';
     });
   };
 })();
