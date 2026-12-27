@@ -78,15 +78,13 @@ nav {
 
 /* CTA button */
 .nav-cta {
-  display: block;
+  display: inline-flex;
   background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
-  color: var(--dark-950); border: none; padding: 0.55rem 1.25rem;
-  border-radius: 99px; font-family: inherit; font-size: 0.78rem; font-weight: 700;
-  cursor: pointer; box-shadow: 0 4px 20px rgba(45,212,191,0.3);
-  transition: box-shadow 0.2s, transform 0.15s; white-space: nowrap;
+  color: var(--dark-950); border: none; padding: 0.6rem 1.4rem;
+  border-radius: 99px; font-family: inherit; font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
 }
 .nav-cta, .nav-cta:hover, .nav-cta:focus, .nav-cta:visited { text-decoration: none; }
-.nav-cta:hover { box-shadow: 0 8px 28px rgba(45,212,191,0.45); transform: translateY(-1px); }
 
 /* Hamburger */
 .mobile-menu-btn {
@@ -123,7 +121,7 @@ nav.mobile-open .nav-links a { display: flex; align-items: center; padding: 0.9r
 @media (min-width: 640px) {
   nav { padding: 1rem 2rem; }
   .nav-links { display: flex; }
-  .nav-cta   { display: block; }
+  .nav-cta   { display: inline-flex; }
   .mobile-menu-btn { display: none; }
 }
 @media (min-width: 1024px) {
