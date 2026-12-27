@@ -224,7 +224,7 @@ nav.mobile-open .nav-links a { display: flex; align-items: center; padding: 0.9r
 
 .banner-ad {
   grid-column: 1 / -1;
-  width: min(100%, 512px);
+  width: min(100%, 160px);
   margin: 0 auto 1.5rem;
 }
 .banner-ad-link {
@@ -246,8 +246,8 @@ nav.mobile-open .nav-links a { display: flex; align-items: center; padding: 0.9r
   .banner-ad {
     position: absolute;
     top: 2rem;
-    left: calc(100% - 2rem);
-    width: clamp(100px, calc((100vw - 1100px) / 2 - 1rem), 150px);
+    right: calc((1100px - 100vw) / 2 + 0.75rem);
+    width: clamp(110px, calc((100vw - 1100px) / 2 - 1rem), 180px);
     margin: 0;
   }
 }
@@ -813,10 +813,9 @@ footer {
 
   </div><!-- /planner-col -->
 
-  <aside class="banner-ad" aria-label="Banner Image">
-    <div class="label">Banner Image</div>
+  <aside class="banner-ad">
     <a class="banner-ad-link" href="https://airhelp.tpx.lu/G3LEpaq2" target="_blank" rel="noopener noreferrer" aria-label="Check your flight compensation with AirHelp (opens in a new tab)">
-      <img src="airhelp-banner.png" alt="AirHelp flight compensation: check for up to €600 for delayed, canceled, or overbooked flights">
+      <img src="airhelp-banner.jpeg" alt="AirHelp flight compensation: check for up to €600 for delayed, canceled, or overbooked flights">
     </a>
   </aside>
 </div><!-- /page -->
