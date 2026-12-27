@@ -219,7 +219,37 @@ nav.mobile-open .nav-links a { display: flex; align-items: center; padding: 0.9r
   padding: 2rem;
   max-width: 1100px;
   margin: 0 auto;
-  flex: 1; width: 100%;
+  flex: 1; width: 100%; position: relative;
+}
+
+.banner-ad {
+  grid-column: 1 / -1;
+  width: min(100%, 512px);
+  margin: 0 auto 1.5rem;
+}
+.banner-ad-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.banner-ad-link:hover,
+.banner-ad-link:focus-visible {
+  border-color: var(--border);
+  box-shadow: 0 0 20px rgba(45,212,191,0.12);
+}
+.banner-ad-link:focus-visible { outline: 2px solid var(--teal-400); outline-offset: 3px; }
+.banner-ad img { display: block; width: 100%; height: auto; }
+
+@media (min-width: 1280px) {
+  .banner-ad {
+    position: absolute;
+    top: 2rem;
+    left: calc(100% - 2rem);
+    width: clamp(100px, calc((100vw - 1100px) / 2 - 1rem), 150px);
+    margin: 0;
+  }
 }
 
 /* ── SECTION LABEL ── */
@@ -782,6 +812,13 @@ footer {
     </div>
 
   </div><!-- /planner-col -->
+
+  <aside class="banner-ad" aria-label="Banner Image">
+    <div class="label">Banner Image</div>
+    <a class="banner-ad-link" href="https://airhelp.tpx.lu/G3LEpaq2" target="_blank" rel="noopener noreferrer" aria-label="Check your flight compensation with AirHelp (opens in a new tab)">
+      <img src="airhelp-banner.png" alt="AirHelp flight compensation: check for up to €600 for delayed, canceled, or overbooked flights">
+    </a>
+  </aside>
 </div><!-- /page -->
 
 <!-- ── FOOTER ── -->
