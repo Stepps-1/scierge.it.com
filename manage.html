@@ -222,11 +222,14 @@ nav.mobile-open .nav-links a { display: flex; align-items: center; padding: 0.9r
   flex: 1; width: 100%; position: relative;
 }
 
-.banner-ad {
+.banner-ads {
   grid-column: 1 / -1;
-  width: min(100%, 160px);
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
   margin: 0 auto 1.5rem;
 }
+.banner-ad { width: min(100%, 160px); }
 .banner-ad-link {
   display: block;
   overflow: hidden;
@@ -243,12 +246,20 @@ nav.mobile-open .nav-links a { display: flex; align-items: center; padding: 0.9r
 .banner-ad img { display: block; width: 100%; height: auto; }
 
 @media (min-width: 1280px) {
-  .banner-ad {
+  .banner-ads {
     position: absolute;
     top: 2rem;
-    right: calc((1100px - 100vw) / 2 + 0.75rem);
-    width: clamp(110px, calc((100vw - 1100px) / 2 - 1rem), 180px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
     margin: 0;
+    padding: 0 0.75rem;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .banner-ad {
+    width: clamp(110px, calc((100vw - 1100px) / 2 - 1rem), 180px);
+    pointer-events: auto;
   }
 }
 
@@ -813,11 +824,18 @@ footer {
 
   </div><!-- /planner-col -->
 
-  <aside class="banner-ad">
-    <a class="banner-ad-link" href="https://airhelp.tpx.lu/G3LEpaq2" target="_blank" rel="noopener noreferrer" aria-label="Check your flight compensation with AirHelp (opens in a new tab)">
-      <img src="airhelp-banner.jpeg" alt="AirHelp flight compensation: check for up to €600 for delayed, canceled, or overbooked flights">
-    </a>
-  </aside>
+  <div class="banner-ads">
+    <aside class="banner-ad">
+      <a class="banner-ad-link" href="https://www.gigsky.com/" target="_blank" rel="noopener noreferrer" aria-label="Explore GigSky global travel eSIMs (opens in a new tab)">
+        <img src="gigsky-banner.jpeg" alt="GigSky global travel eSIM: stay connected anywhere with coverage in 190+ countries, cruises, and flights">
+      </a>
+    </aside>
+    <aside class="banner-ad">
+      <a class="banner-ad-link" href="https://airhelp.tpx.lu/G3LEpaq2" target="_blank" rel="noopener noreferrer" aria-label="Check your flight compensation with AirHelp (opens in a new tab)">
+        <img src="airhelp-banner.jpeg" alt="AirHelp flight compensation: check for up to €600 for delayed, canceled, or overbooked flights">
+      </a>
+    </aside>
+  </div>
 </div><!-- /page -->
 
 <!-- ── FOOTER ── -->
